@@ -3,7 +3,7 @@
 This is the documentation page for the .NET wrapper of OR-Tools.
 
 This project aim to explain how you build a .Net native (for win-x64, linux-x64
-and osx-x64) nuget package using `dotnet` and few `.csproj`.
+and osx-arm64) nuget package using `dotnet` and few `.csproj`.
 
 ## Table of Content
 
@@ -38,10 +38,6 @@ note: We won't/can't rely on VS 2022 since we want a portable cross-platform
 
 * `Google.OrTools.runtime.linux-x64`: Contains the .Net Standard 2.1 native
   project for the rid linux-x64.
-* `Google.OrTools.runtime.linux-arm64`: Contains the .Net Standard 2.1 native
-  project for the rid linux-arm64.
-* `Google.OrTools.runtime.osx-x64`: Contains the .Net Standard 2.1 native
-  project for the rid osx-x64.
 * `Google.OrTools.runtime.osx-arm64`: Contains the .Net Standard 2.1 native
   project for the rid osx-arm64.
 * `Google.OrTools.runtime.win-x64`: Contains the .Net Standard 2.1 native
@@ -105,7 +101,7 @@ on one `Google.OrTools.runtime.{rid}.nupkg` in order to work locally.
 The pipeline for `linux-x64` should be as follow:
 ![Local Pipeline](docs/local_pipeline.svg)
 ![Legend](docs/legend.svg)
-note: The pipeline will be similar for `osx-x64` and `win-x64` architecture,
+note: The pipeline will be similar for `osx-arm64` and `win-x64` architecture,
 don't hesitate to look at the CI log.
 
 #### Building local runtime Google.OrTools Package
@@ -244,6 +240,8 @@ The pipeline should be as follow: \
 note: This pipeline should be run on any architecture, provided you have
 generated the three architecture dependent `Google.OrTools.runtime.{rid}.nupkg`
 nuget packages.
+note: In this repository configuration, the required runtime packages are
+`linux-x64`, `win-x64` and `osx-arm64`.
 ![Full Pipeline](docs/full_pipeline.svg)
 ![Legend](docs/legend.svg)
 

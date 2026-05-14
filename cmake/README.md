@@ -242,6 +242,7 @@ CMake Option                    | Default Value   | Note
 `USE_DOTNET_8`                  | ON              | Enable .Net 8 LTS support<br>Only available if `BUILD_DOTNET=ON`
 `USE_DOTNET_9`                  | OFF             | Enable .Net 9 support<br>Only available if `BUILD_DOTNET=ON`
 `UNIVERSAL_DOTNET_PACKAGE`      | OFF             | Build a multi platform package (i.e. `Google.OrTools` will depends on all runtime packages)<br>Only available if `BUILD_DOTNET=ON`
+`DOTNET_NUGET_PREFIX`           | `Opti.`         | Prefix added to generated .Net NuGet package IDs (e.g. `Opti.`), resulting in packages such as `Opti.Google.OrTools`<br>Only available if `BUILD_DOTNET=ON`
 | **Java** |
 `SKIP_GPG`                      | ON              | Disable GPG sign<br>Only available if `BUILD_JAVA=ON`
 `UNIVERSAL_JAVA_PACKAGE`        | OFF             | Build a multi platform package (i.e. `ortools-java` will depends on all native packages)<br>Only available if `BUILD_JAVA=ON`

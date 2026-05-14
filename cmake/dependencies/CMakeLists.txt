@@ -70,9 +70,9 @@ if(BUILD_ZLIB)
     GIT_TAG "v1.3.1"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/ZLIB-v1.3.1.patch"
-    SYSTEM
   )
   set(ZLIB_BUILD_EXAMPLES OFF)
   FetchContent_MakeAvailable(ZLIB)
@@ -93,9 +93,9 @@ if(BUILD_BZip2)
     # GIT_TAG "bzip2-1.0.8" # CMake support not available
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/bzip2.patch"
-    SYSTEM
   )
   set(ENABLE_LIB_ONLY ON)
   set(ENABLE_TESTS OFF)
@@ -116,10 +116,10 @@ if(BUILD_absl)
     GIT_TAG "20250814.1"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/abseil-cpp-20250814.1.patch"
     OVERRIDE_FIND_PACKAGE
-    SYSTEM
   )
   set(ABSL_USE_SYSTEM_INCLUDES ON)
   # We want Abseil to declare what C++ standard it was compiled with.
@@ -153,10 +153,10 @@ if(BUILD_Protobuf)
     GIT_SHALLOW TRUE
     GIT_SUBMODULES ""
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/protobuf-v33.1.patch"
     OVERRIDE_FIND_PACKAGE # Make package visible for "protobuf-matchers" below
-    SYSTEM
   )
   set(protobuf_BUILD_TESTS OFF)
   set(protobuf_BUILD_SHARED_LIBS ON)
@@ -180,9 +180,9 @@ if(BUILD_re2)
     GIT_TAG "2025-08-12"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/re2-2025-08-12.patch"
-    SYSTEM
   )
   set(RE2_BUILD_TESTING OFF)
   FetchContent_MakeAvailable(re2)
@@ -202,9 +202,9 @@ if(BUILD_Eigen3)
     GIT_TAG "3.4.0"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/eigen3-3.4.0.patch"
-    SYSTEM
   )
   set(EIGEN_MPL2_ONLY ON)
   set(EIGEN_BUILD_PKGCONFIG OFF)
@@ -238,9 +238,9 @@ if(BUILD_PYTHON)
       GIT_TAG "v2.13.6" # TEST PASS with a1d00916 patch apply
       #GIT_SHALLOW TRUE
       UPDATE_COMMAND git reset --hard
+      SYSTEM
       PATCH_COMMAND git apply --ignore-whitespace
       "${CMAKE_CURRENT_LIST_DIR}/../../patches/pybind11-v2.13.6.patch"
-      SYSTEM
     )
     set(PYBIND11_FINDPYTHON ON)
     set(PYBIND11_INSTALL ON)
@@ -259,9 +259,9 @@ if(BUILD_PYTHON)
       GIT_TAG "v202402.0"
       GIT_SHALLOW TRUE
       UPDATE_COMMAND git reset --hard
+      SYSTEM
       PATCH_COMMAND git apply --ignore-whitespace
       "${CMAKE_CURRENT_LIST_DIR}/../../patches/pybind11_abseil.patch"
-      SYSTEM
     )
     FetchContent_MakeAvailable(pybind11_abseil)
     list(POP_BACK CMAKE_MESSAGE_INDENT)
@@ -343,10 +343,10 @@ if(BUILD_Boost)
     GIT_SHALLOW TRUE
     GIT_SUBMODULES_RECURSE TRUE
     UPDATE_COMMAND git reset --hard --recurse-submodules
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/boost-1.87.0.patch"
     OVERRIDE_FIND_PACKAGE # Needed for Soplex
-    SYSTEM
   )
   set(BOOST_INCLUDE_LIBRARIES multiprecision serialization)
   option(BOOST_SKIP_INSTALL_RULES NO)
@@ -370,9 +370,9 @@ if(BUILD_soplex)
     GIT_TAG        "v8.0.0"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/soplex-v8.0.0.patch"
-    SYSTEM
   )
   set(SHARED ON CACHE BOOL "Soplex param" FORCE)
   set(ZLIB ON CACHE BOOL "Soplex param" FORCE)
@@ -401,9 +401,9 @@ if(BUILD_SCIP)
     GIT_TAG        "v10.0.0"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/scip-v10.0.0.patch"
-    SYSTEM
   )
   set(SHARED ON CACHE BOOL "Scip param" FORCE)
   set(ZLIB ON CACHE BOOL "Scip param" FORCE)
@@ -440,9 +440,9 @@ if(BUILD_CoinUtils)
     GIT_TAG "cmake/2.11.12"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/coinutils-2.11.patch"
-    SYSTEM
   )
   FetchContent_MakeAvailable(CoinUtils)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
@@ -461,9 +461,9 @@ if(BUILD_Osi)
     GIT_TAG "cmake/0.108.11"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/osi-0.108.patch"
-    SYSTEM
   )
   FetchContent_MakeAvailable(Osi)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
@@ -482,9 +482,9 @@ if(BUILD_Clp)
     GIT_TAG "cmake/1.17.10"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/clp-1.17.patch"
-    SYSTEM
   )
   FetchContent_MakeAvailable(Clp)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
@@ -503,9 +503,9 @@ if(BUILD_Cgl)
     GIT_TAG "cmake/0.60.9"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/cgl-0.60.patch"
-    SYSTEM
   )
   FetchContent_MakeAvailable(Cgl)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
@@ -524,9 +524,9 @@ if(BUILD_Cbc)
     GIT_TAG "cmake/2.10.12"
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/cbc-2.10.patch"
-    SYSTEM
   )
   FetchContent_MakeAvailable(Cbc)
   list(POP_BACK CMAKE_MESSAGE_INDENT)
@@ -554,9 +554,9 @@ if(BUILD_googletest)
     GIT_TAG v1.17.0
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/googletest-v1.17.0.patch"
-    SYSTEM
   )
   set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
   set(GTEST_HAS_ABSL ON)
@@ -575,9 +575,9 @@ if(BUILD_protobuf_matchers)
     GIT_TAG v0.1.1
     GIT_SHALLOW TRUE
     UPDATE_COMMAND git reset --hard
+    SYSTEM
     PATCH_COMMAND git apply --ignore-whitespace
     "${CMAKE_CURRENT_LIST_DIR}/../../patches/protobuf-matchers-v0.1.1.patch"
-    SYSTEM
   )
   FetchContent_MakeAvailable(protobuf-matchers)
   list(POP_BACK CMAKE_MESSAGE_INDENT)

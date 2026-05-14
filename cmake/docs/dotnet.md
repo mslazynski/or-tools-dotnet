@@ -11,7 +11,7 @@ Linux                                            | macOS                        
 
 # Introduction
 
-Try to build a .NetStandard2.0 native (for win-x64, linux-x64 and osx-x64) nuget
+Try to build a .NetStandard2.0 native (for win-x64, linux-x64 and osx-arm64) nuget
 multi package using [`dotnet/cli`](https://github.com/dotnet/cli) and the *new*
 .csproj format.
 
@@ -23,6 +23,8 @@ To build the .Net nuget packages, simply run:
 cmake -S. -Bbuild -DBUILD_DOTNET=ON
 cmake --build build --target dotnet_package -v
 ```
+note: By default package IDs are prefixed with `Opti.` (option `DOTNET_NUGET_PREFIX`).
+Set `-DDOTNET_NUGET_PREFIX=""` to keep the official package names.
 note: Since `dotnet_package` is in target `all`, you can also omit the
 `--target` option.
 

@@ -38,6 +38,8 @@ class RoutingSearchStatus;
 
 // Include the file we want to wrap a first time.
 %{
+#include <limits>
+#include <optional>
 #include "ortools/constraint_solver/routing.h"
 #include "ortools/constraint_solver/routing_enums.pb.h"
 #include "ortools/constraint_solver/routing_index_manager.h"
@@ -64,6 +66,68 @@ DEFINE_INDEX_TYPE_TYPEDEF(
 DEFINE_INDEX_TYPE_TYPEDEF(
     operations_research::RoutingResourceClassIndex,
     operations_research::RoutingModel::ResourceClassIndex);
+
+// Delegate and typemaps for AddRouteConstraint.
+// The C# delegate receives a pointer to the route data (int64_t node indices)
+// and its length. Return long.MinValue to signal an infeasible route.
+%pragma(csharp) imclassimports=%{
+// Used to wrap DisplayCallback (std::function<std::string()>)
+public delegate string VoidToString();
+
+// Used to wrap std::function<bool()>
+public delegate bool VoidToBoolean();
+
+// Used to wrap std::function<int(int64_t)>
+public delegate int LongToInt(long t);
+
+// Used to wrap IndexEvaluator1 (std::function<int64_t(int64_t)>)
+public delegate long LongToLong(long t);
+// Used to wrap IndexEvaluator2 (std::function<int64_t(int64_t, int64_t)>)
+public delegate long LongLongToLong(long t, long u);
+// Used to wrap IndexEvaluator3 (std::function<int64_t(int64_t, int64_t, int64_t)>)
+public delegate long LongLongLongToLong(long t, long u, long v);
+
+// Used to wrap std::function<int64_t(int, int)>
+public delegate long IntIntToLong(int t, int u);
+
+// Used to wrap IndexFilter1 (std::function<bool(int64_t)>)
+public delegate bool LongToBoolean(long t);
+
+// Used to wrap std::function<bool(int64_t, int64_t, int64_t)>
+public delegate bool LongLongLongToBoolean(long t, long u, long v);
+
+// Used to wrap std::function<void(Solver*)>
+public delegate void SolverToVoid(Solver s);
+
+// Used to wrap ObjectiveWatcher (std::function<void(int64_t)>)
+public delegate void LongToVoid(long t);
+
+// Used to wrap Closure (std::function<void()>)
+public delegate void VoidToVoid();
+
+[global::System.Runtime.InteropServices.UnmanagedFunctionPointer(
+    global::System.Runtime.InteropServices.CallingConvention.Cdecl)]
+public delegate long RouteEvaluatorDelegate(
+    global::System.IntPtr routeData, int routeLen);
+%}
+
+%typemap(cstype, out="global::System.IntPtr")
+    std::function<int64_t(const std::vector<int64_t>&)>
+    %{ RouteEvaluatorDelegate %}
+%typemap(csin)
+    std::function<int64_t(const std::vector<int64_t>&)>
+    %{ StoreRouteEvaluatorDelegate($csinput) %}
+%typemap(imtype, out="global::System.IntPtr")
+    std::function<int64_t(const std::vector<int64_t>&)>
+    %{ RouteEvaluatorDelegate %}
+%typemap(ctype) std::function<int64_t(const std::vector<int64_t>&)>
+    %{ void* %}
+%typemap(in) std::function<int64_t(const std::vector<int64_t>&)> %{
+  $1 = [$input](const std::vector<int64_t>& route) -> int64_t {
+    return (*(int64_t(*)(const int64_t*, int))$input)(route.data(),
+                                                     (int)route.size());
+  };
+%}
 
 namespace operations_research {
 
@@ -133,6 +197,15 @@ using Domain = Google.OrTools.Util.Domain;
     solutionCallbacks.Add(c);
     return c;
   }
+
+  private List<RouteEvaluatorDelegate> routeEvaluatorCallbacks;
+  private RouteEvaluatorDelegate StoreRouteEvaluatorDelegate(
+      RouteEvaluatorDelegate c) {
+    if (routeEvaluatorCallbacks == null)
+      routeEvaluatorCallbacks = new List<RouteEvaluatorDelegate>();
+    routeEvaluatorCallbacks.Add(c);
+    return c;
+  }
 %}
 %rename("GetStatus") RoutingModel::status;
 // Ignored:
@@ -165,6 +238,8 @@ using Domain = Google.OrTools.Util.Domain;
 %ignore RoutingModel::PackCumulsOfOptimizerDimensionsFromAssignment;
 %ignore RoutingModel::RegisterStateDependentTransitCallback;
 %ignore RoutingModel::RemainingTime;
+%ignore RoutingModel::SetAllowedVehiclesForIndex(
+  absl::Span<const int> vehicles, int64_t index);
 %ignore RoutingModel::StateDependentTransitCallback;
 %ignore RoutingModel::SolveWithParameters(
     const RoutingSearchParameters& search_parameters,
@@ -175,6 +250,31 @@ using Domain = Google.OrTools.Util.Domain;
       std::vector<const Assignment*>* solutions);
 %ignore RoutingModel::TransitCallback;
 %ignore RoutingModel::UnaryTransitCallbackOrNull;
+
+// Expose AddRouteConstraint via a SWIG-friendly %extend that wraps the
+// absl::AnyInvocable<std::optional<int64_t>(...)> overload.
+// The C# delegate receives a raw pointer to the route node-index array and
+// its length; returning long.MinValue signals an infeasible route (nullopt).
+%extend RoutingModel {
+  void AddRouteConstraint(
+      std::function<int64_t(const std::vector<int64_t>&)> route_evaluator,
+      bool costs_are_homogeneous_across_vehicles = false) {
+    $self->AddRouteConstraint(
+        [route_evaluator](const std::vector<int64_t>& route)
+            -> std::optional<int64_t> {
+          const int64_t result = route_evaluator(route);
+          if (result == std::numeric_limits<int64_t>::min())
+            return std::nullopt;
+          return result;
+        },
+        costs_are_homogeneous_across_vehicles);
+  }
+
+  void SetAllowedVehiclesForIndex(const std::vector<int>& vehicles,
+                                  int64_t index) {
+    $self->SetAllowedVehiclesForIndex(vehicles, index);
+  }
+}
 
 // RoutingModelVisitor
 %unignore RoutingModelVisitor;
