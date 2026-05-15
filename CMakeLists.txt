@@ -335,9 +335,6 @@ if(BUILD_DOTNET)
   option(UNIVERSAL_DOTNET_PACKAGE "Build a .Net multi OS Package" OFF)
   message(STATUS ".Net: Create multiple OS Package: ${UNIVERSAL_DOTNET_PACKAGE}")
 
-  set(DOTNET_NUGET_PREFIX "Opti." CACHE STRING "Prefix added to generated .NET NuGet package IDs (e.g. Opti.)")
-  message(STATUS ".Net: NuGet package prefix: ${DOTNET_NUGET_PREFIX}")
-
   CMAKE_DEPENDENT_OPTION(BUILD_DOTNET_DOC "Build the .Net doc" OFF "NOT BUILD_DOC" ON)
   message(STATUS ".Net: Build doc: ${BUILD_DOTNET_DOC}")
 

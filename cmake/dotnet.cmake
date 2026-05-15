@@ -43,7 +43,7 @@ else()
 endif()
 
 # Needed by dotnet/CMakeLists.txt
-set(DOTNET_PACKAGE ${DOTNET_NUGET_PREFIX}Google.OrTools)
+set(DOTNET_PACKAGE Google.OrTools)
 set(DOTNET_PACKAGES_DIR "${PROJECT_BINARY_DIR}/dotnet/packages")
 
 # Runtime IDentifier
